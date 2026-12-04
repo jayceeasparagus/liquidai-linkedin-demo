@@ -1,5 +1,4 @@
 import argparse
-import os
 from pathlib import Path
 
 from .mapper import Mapper
@@ -8,7 +7,7 @@ from .validate import validate_plan
 
 def main():
     p=argparse.ArgumentParser(description="Typed LiquidAI Go2 demo")
-    p.add_argument("--adapter", type=Path, default=Path("artifacts/adapter"))
+    p.add_argument("--adapter", type=Path, default=Path("C:/AICPS/liquidai-linkedin-demo/artifacts/adapter"))
     p.add_argument("--device", default="cpu", help="cpu or cuda:0")
     p.add_argument("--dog-host")
     p.add_argument("--dog-port", type=int, default=5006)
@@ -37,8 +36,5 @@ def main():
             else: print("DRY RUN: nothing sent to Go2")
         except Exception as exc:
             print("REJECTED:",exc)
-            if client:
-                try: client.stop()
-                except Exception as stop_exc: print("STOP request failed:",stop_exc)
 
 if __name__ == "__main__": main()
