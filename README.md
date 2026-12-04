@@ -6,7 +6,21 @@ The command schema and semantics are in `schemas/command_plan.schema.json`. The 
 
 ## Current model
 
-The fine-tuned artifact is a PEFT LoRA adapter for `LiquidAI/LFM2.5-350M`. It must be merged with its exact base model and exported through Synaptics' Liquid Torq exporter before it can run on the SL2619 NPU. The stock Synaptics VMFB does not contain this adapter.
+The fine-tuned artifact is a PEFT LoRA adapter for `LiquidAI/LFM2.5-350M` (v3 grouped pilot). The stock Synaptics VMFB does not contain this adapter. The adapter is merged with base revision `9921cd4d82c0e3986887aa4b376f9446729ef8a3`; `scripts/make_tuned_onnx.py` swaps all 148 verified weights into LiquidAI's public source ONNX model. Synaptics' [Liquid Torq exporter](https://github.com/synaptics-torq/torq-tools/tree/main/src/torq/models/liquid) rewrites custom ops and produces a static transformer and LM head. Both are compiled with Torq 2.3.0. `scripts/stage_torq_bundle.py` stages the BF16 embedding table that the compiled runner expects.
+
+The source ONNX and pinned base weights matched exactly before replacement. Synaptics' exporter validated the tuned static ONNX against the tuned source ONNX for three iterations. The board's current `LiquidStatic` runner requires full-size KV-cache outputs, so export with `--no-read-only-kv-cache`. The initial read-only-cache VMFB loaded but failed on the second warm-up step with a cache shape mismatch. The corrected VMFB ran on the SL2619 NPU: `stand up`, `walk forward 2 meters then greet me`, and `turn around` all produced schema-valid command plans in dry-run mode. These are functional smoke checks, not a measurement of broad accuracy.
+
+## Board dry run
+
+The corrected model bundle belongs under `/home/root/projects/liquidai-linkedin-demo/models/tuned-v3-full-cache` because the board's root filesystem has little free space. Run typed prompts without sending anything to the robot:
+
+```sh
+cd /home/root/projects/liquidai-linkedin-demo
+PYTHONPATH=.deps:src /home/root/sl2610-examples/.venv/bin/python -u -m liquidai_go2_demo.cli \
+  --backend torq --model-dir models/tuned-v3-full-cache
+```
+
+The Torq mapper loads and warms the model once, then reuses it across prompts. It applies the same system instructions as the CPU mapper. `--execute` is required before any command can be sent to the dog.
 
 ## Intended execution flow
 

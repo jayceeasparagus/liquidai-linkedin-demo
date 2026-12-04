@@ -1,0 +1,9 @@
+artifacts/
+build/
+models/
+*.onnx
+*.onnx_data
+*.vmfb
+*.safetensors
+.venv/
+__pycache__/
