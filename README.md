@@ -22,6 +22,24 @@ PYTHONPATH=.deps:src /home/root/sl2610-examples/.venv/bin/python -u -m liquidai_
 
 The Torq mapper loads and warms the model once, then reuses it across prompts. It applies the same system instructions as the CPU mapper. `--execute` is required before any command can be sent to the dog.
 
+## Go2 connection
+
+Follow [dog_receiver/README.md](dog_receiver/README.md) to build this
+project's Docker image on the Go2 and start the receiver manually. Once the
+receiver is listening, run this on the SL2619 to send validated actions over
+Wi-Fi:
+
+```sh
+cd /home/root/projects/liquidai-linkedin-demo
+PYTHONPATH=.deps:src /home/root/sl2610-examples/.venv/bin/python -u -m liquidai_go2_demo.cli \
+  --backend torq --model-dir models/tuned-v3-full-cache \
+  --dog-host 192.168.50.111 --dog-port 5006 --execute
+```
+
+The board sends each action and waits for the dog receiver's completion reply.
+The dog image has not been built or launched from this workspace; physical
+actions remain for the operator to check.
+
 ## Intended execution flow
 
 1. Keep the mapper process and model loaded across prompts.

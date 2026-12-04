@@ -69,7 +69,7 @@ def main():
     p=argparse.ArgumentParser(); p.add_argument("--host",default="0.0.0.0"); p.add_argument("--port",type=int,default=5006); p.add_argument("--interface",default="ethrobot"); a=p.parse_args()
     physical=os.environ.get("GO2_RECEIVER_BACKEND")=="unitree"
     backend=UnitreeBackend(a.interface) if physical else MockBackend()
-    token=os.environ.get("GO2_RECEIVER_TOKEN")
+    token=os.environ.get("GO2_RECEIVER_TOKEN") or None
     with Server((a.host,a.port),backend,token) as server:
         print(f"Listening {a.host}:{a.port}; backend={'unitree' if physical else 'mock'}",flush=True)
         try: server.serve_forever()
