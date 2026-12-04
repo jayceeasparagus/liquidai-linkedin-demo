@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Go2 Command Plan",
+  "type": "object",
+  "properties": {
+    "commands": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {"$ref":"#/$defs/walk"}, {"$ref":"#/$defs/turn"},
+          {"$ref":"#/$defs/posture"}, {"$ref":"#/$defs/greet"}, {"$ref":"#/$defs/stop"}
+        ]
+      }
+    }
+  },
+  "required": ["commands"],
+  "additionalProperties": false,
+  "$defs": {
+    "walk": {"type":"object","properties":{"action":{"const":"walk"},"direction":{"enum":["forward","backward","left","right"]},"distance_m":{"type":"number","minimum":0.5,"maximum":5.0}},"required":["action","direction","distance_m"],"additionalProperties":false},
+    "turn": {"type":"object","properties":{"action":{"const":"turn"},"direction":{"enum":["left","right"]},"degrees":{"type":"number","exclusiveMinimum":0,"maximum":360}},"required":["action","direction","degrees"],"additionalProperties":false},
+    "posture": {"type":"object","properties":{"action":{"enum":["sit","stand_up","stand_down"]}},"required":["action"],"additionalProperties":false},
+    "greet": {"type":"object","properties":{"action":{"const":"greet"}},"required":["action"],"additionalProperties":false},
+    "stop": {"type":"object","properties":{"action":{"const":"stop"}},"required":["action"],"additionalProperties":false}
+  }
+}
