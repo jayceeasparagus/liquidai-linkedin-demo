@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "liquidai-go2-demo"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["torch", "transformers", "peft", "jsonschema"]
+
+[project.scripts]
+liquidai-go2-demo = "liquidai_go2_demo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

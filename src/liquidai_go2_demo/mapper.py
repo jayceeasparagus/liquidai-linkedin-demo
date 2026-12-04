@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 
 import torch
@@ -7,7 +6,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 MODEL_ID = "LiquidAI/LFM2.5-350M"
 REVISION = "9921cd4d82c0e3986887aa4b376f9446729ef8a3"
-SYSTEM = ('Map the user request to JSON only: {"commands":[...]}. Actions: walk(direction,distance_m), turn(direction,degrees), sit, stand_up, stand_down, greet, stop. Walk directions forward/backward/left/right (left/right=strfe), default 1 m, range 0.5–5 m; convert clear units to meters. Turn left/right, default 90 degrees, around=left 180 degrees, range >0–360. Preserve order and clear corrections. Reject the whole request as {"commands":[]} for ambiguity, vague amounts, unsupported or out-of-range actions, or speed changes.')
+SYSTEM = ('Map the user request to JSON only: {"commands":[...]}. Actions: walk(direction,distance_m), turn(direction,degrees), sit, stand_up, stand_down, greet, stop. Walk directions forward/backward/left/right (left/right=strafe), default 1 m, range 0.5–5 m; convert clear units to meters. Turn left/right, default 90 degrees, around=left 180 degrees, range >0–360. Preserve order and clear corrections. Reject the whole request as {"commands":[]} for ambiguity, vague amounts, unsupported or out-of-range actions, or speed changes.')
 
 class Mapper:
     def __init__(self, adapter: Path, device: str = "cpu"):
